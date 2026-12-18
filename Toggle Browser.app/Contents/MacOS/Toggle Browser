@@ -1,0 +1,21 @@
+#!/bin/bash
+
+DUTI="/opt/homebrew/bin/duti"
+
+# Detecta cuál está actualmente configurado
+CURRENT=$($DUTI -d com.apple.LaunchServices.useOpenPanel 2>/dev/null)
+
+# Intercambia
+if [[ "$CURRENT" == "com.brave.Browser" ]]; then
+    # Cambiar a Chrome
+    $DUTI -s com.google.Chrome com.apple.LaunchServices.useOpenPanel 2>/dev/null
+    $DUTI -s com.google.Chrome http 2>/dev/null
+    $DUTI -s com.google.Chrome https 2>/dev/null
+    echo "✅ Switched to Chrome"
+else
+    # Cambiar a Brave
+    $DUTI -s com.brave.Browser com.apple.LaunchServices.useOpenPanel 2>/dev/null
+    $DUTI -s com.brave.Browser http 2>/dev/null
+    $DUTI -s com.brave.Browser https 2>/dev/null
+    echo "✅ Switched to Brave"
+fi
